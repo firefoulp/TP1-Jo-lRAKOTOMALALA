@@ -38,6 +38,7 @@ x-airflow-common: &airflow-common
     - ./plugins:/opt/airflow/plugins
     - ./data:/opt/airflow/data
     - ../m1-ingestion:/opt/airflow/m1-ingestion
+    - ../m1-ingestion/dags:/opt/airflow/dags/m1
   user: "${AIRFLOW_UID:-50000}:0"
   extra_hosts:
     - "host.docker.internal:host-gateway"     # nécessaire sous Linux ; sans effet sous Docker Desktop
